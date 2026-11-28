@@ -27,10 +27,10 @@ jobs:
       - name: Setup MSVC
         uses: ilammy/msvc-dev-cmd@v1
         with:
-          arch: x64
-
+          arch: x64      
+        
       - name: Configure
-        run: cmake -S screencast/pc -B screencast/pc/build -G Ninja
+        run: cmake -S screencast/pc -B screencast/pc/build -G Ninja -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         run: cmake --build screencast/pc/build --config Release
