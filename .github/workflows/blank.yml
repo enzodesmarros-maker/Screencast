@@ -16,16 +16,14 @@ jobs:
       - name: Extract project
         shell: pwsh
         run: |
-          Write-Host "Procurando screencast.zip..."
-          Get-ChildItem -Path . -Recurse -File | Select-Object FullName
+          Write-Host "Procurando screencast-usb.zip..."
 
-          $zip = Get-ChildItem -Path . -Filter "screencast.zip" -Recurse -File | Select-Object -First 1
+          $zip = Get-ChildItem -Path . -Filter "screencast-usb.zip" -Recurse -File | Select-Object -First 1
 
           if (-not $zip) {
-            throw "screencast.zip não foi encontrado."
+            throw "screencast-usb.zip não foi encontrado."
           }
 
-          Write-Host "Extraindo: $($zip.FullName)"
           Expand-Archive -Path $zip.FullName -DestinationPath . -Force
 
       - name: Configure
@@ -49,17 +47,15 @@ jobs:
       - name: Extract project
         shell: bash
         run: |
-          echo "Procurando screencast.zip..."
-          find . -type f
+          echo "Procurando screencast-usb.zip..."
 
-          ZIP=$(find . -type f -name "screencast.zip" -print -quit)
+          ZIP=$(find . -type f -name "screencast-usb.zip" -print -quit)
 
           if [ -z "$ZIP" ]; then
-            echo "screencast.zip não foi encontrado."
+            echo "screencast-usb.zip não foi encontrado."
             exit 1
           fi
 
-          echo "Extraindo: $ZIP"
           unzip -o "$ZIP" -d .
 
       - uses: actions/setup-java@v4
